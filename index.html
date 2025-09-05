@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home | Neha Kumari</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="index.css" />
+  <style>
+    /* General reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* Typing Animation */
+    .typing {
+      display: inline-block;
+      font-size: 3rem;
+      color: #ffffff;
+      font-weight: bold;
+      border-right: 3px solid #ffffffe7;
+      padding-right: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      width: 0;
+      animation: typing 4s steps(13) infinite, blink 0.75s step-end infinite;
+      line-height: 1;
+      vertical-align: middle;
+    }
+
+    /* Typing Animation Effect */
+    @keyframes typing {
+      0% { width: 0; }
+      100% { width: 13ch; }
+    }
+
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+
+  
+
+   
+    /* Go To Links Section 4: Circular Button Style */
+    .go-to-links-4 {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      display: flex;
+      gap: 20px;
+      animation: bounceIn 2s ease-out forwards;
+    }
+
+    .go-to-links-4 a {
+      color: white;
+      text-decoration: none;
+            background: linear-gradient(90deg, #111, #17aecc);
+
+      padding: 20px;
+      border-radius: 50%;
+      font-size: 18px;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+    }
+
+    .go-to-links-4 a:hover {
+      
+      color : #af0546;
+    }
+
+    /* Animation for fading in */
+    @keyframes fadeInUp {
+      0% { transform: translateY(50px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Slide-in animation from left */
+    @keyframes slideInLeft {
+      0% { transform: translateX(-50px); opacity: 0; }
+      100% { transform: translateX(0); opacity: 1; }
+    }
+
+    /* Fade-in animation from right */
+    @keyframes fadeInRight {
+      0% { transform: translateX(50px); opacity: 0; }
+      100% { transform: translateX(0); opacity: 1; }
+    }
+
+    /* Bouncing effect */
+    @keyframes bounceIn {
+      0% { transform: scale(0); opacity: 0; }
+      50% { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+
+  </style>
+</head>
+
+<body>
+  <div id="app"><canvas></canvas></div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="logo">NEHA KUMARI</div>
+    <ul>
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="skill.html">Skills</a></li>
+      <li><a href="project.html">Projects</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li><a href="feedback.html">Feedback</a></li>
+    </ul>
+  </nav>
+<section id="home">
+  <h1>Hi, I'm <span class="typing">Neha Kumari.</span><br /> Welcome to My Portfolio!</h1>
+  <p style="max-width: 800px; margin: 0 auto; word-wrap: break-word;">
+    I am a student with strong knowledge in <span>HTML</span>, <span>CSS</span>, <span>JavaScript</span>, <span>Data Structures & Algorithms (DSA)</span>, <span>C</span>, <span>C++</span>, <span>Machine Learning (ML)</span>, and <span>Python</span>.  
+    Currently, I am focusing on learning <span>Data Analytics</span>. My goal is to leverage my programming skills and analytical abilities to extract valuable insights from data, supporting data-driven decision-making and helping organizations grow.
+  </p>
+</section>
+
+
+
+
+
+  <!-- Style 4 -->
+  <div class="go-to-links-4">
+    <a href="https://www.linkedin.com/in/neha8236" target="_blank">L</a>
+    <a href="https://github.com/ItzNehaKushwaha target="_blank">G</a>
+    <a href="mailto:nehakumaripk529@gmail.com" target="_blank">E</a>
+  </div>
+
+  <script type="module" src="index.js"></script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.3s ease-in-out;
+    }
+
+    body {
+      background: linear-gradient(-45deg, #2771bb,rgba(20, 20, 20, 0.903), #121212, #121212);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      color: white;
+    }
+
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    body.dark-mode {
+      background: #ffffff;
+      color:black;
+    }
+
+    .navbar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background: linear-gradient(90deg, #111, #17aecc);
+      color: white;
+      z-index: 1000;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    .navbar ul {
+      list-style: none;
+      display: flex;
+    }
+
+    .navbar ul li {
+      margin: 0 15px;
+    }
+
+    .navbar ul li a {
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 18px;
+      padding: 8px 15px;
+      transition: 0.3s;
+      border-radius: 5px;
+    }
+
+    .navbar ul li a:hover, .navbar ul li a.active {
+      background: #fff;
+      color: #111;
+      box-shadow: 0 0 10px #17aecc;
+    }
+
+    #toggleMode {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+      padding: 6px 12px;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(23, 174, 204, 0.6);
+      transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #toggleMode:hover {
+      background-color: white;
+      box-shadow: 0 0 15px rgba(23, 174, 204, 0.9);
+      color: black;
+    }
+
+    .contact-section {
+      margin-top: 80px;
+      padding: 60px 20px;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(23, 174, 204, 0.8), rgba(14, 152, 160, 0.8)), 
+        url('https://source.unsplash.com/1600x900/?contact,technology') no-repeat center center/cover;
+      color: white;
+      text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
+      border-radius: 10px;
+    }
+
+    .contact-section h1 {
+      font-size: 50px;
+      font-weight: bold;
+    }
+
+    .contact-form {
+      background: rgb(20, 20, 20);
+      padding: 30px;
+      width: 50%;
+      margin: auto;
+      border-radius: 10px;
+      box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 2px solid #17aecc;
+      border-radius: 5px;
+      background: #121212;
+      color: white;
+    }
+
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder {
+      color: #ccc;
+    }
+
+    .contact-form button {
+      padding: 10px 15px;
+      background: #17aecc;
+      color: rgb(16, 16, 16);
+      border: none;
+      font-size: 18px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .contact-form button:hover {
+      background: #0e98a0;
+      color: white;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #111;
+      color: white;
+      width: 100%;
+      margin-top: 50px;
+    }
+
+    .social-icons {
+      margin-top: 10px;
+    }
+
+    .social-icons a {
+      color: white;
+      font-size: 24px;
+      margin: 0 10px;
+      text-decoration: none;
+      display: inline-block;
+      transition: 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #17aecc;
+    }
+
+    @media screen and (max-width: 768px) {
+      .contact-form {
+        width: 80%;
+      }
+    }
+
+    .map {
+      margin-top: 50px;
+      text-align: center;
+    }
+
+    .map iframe {
+      width: 80%;
+      height: 300px;
+      border-radius: 10px;
+      border: none;
+    }
+
+    /* Floating Particles Canvas */
+    #particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    /* Cursor Follower */
+    .cursor-follower {
+      position: fixed;
+      width: 25px;
+      height: 25px;
+      border: 2px solid #17aecc;
+      border-radius: 50%;
+      pointer-events: none;
+      transition: transform 0.1s ease;
+      z-index: 10000;
+    }

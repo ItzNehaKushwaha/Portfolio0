@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us | Neha Kumari</title>
+
+  <!-- FontAwesome Icons -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="contact.css">
+    
+  
+</head>
+<body>
+
+  <!-- Canvas for animated background -->
+  <canvas id="particles"></canvas>
+
+  <!-- Cursor follower -->
+  <div class="cursor-follower"></div>
+
+  <nav class="navbar">
+    <div class="logo">NEHA KUMARI</div>
+    <ul>
+     
+       <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="skill.html">Skills</a></li>
+            <li><a href="project.html">Project</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+            <li><a href="feedback.html">Feedback</a></li>
+      
+    </ul>
+    <button id="toggleMode" aria-label="Toggle Light/Dark Mode">
+      <i class="fas fa-sun"></i>
+    </button>
+  </nav>
+
+  <section class="contact-section">
+    <h1>Contact Me</h1>
+    <p>Have a question or want to work together? Fill out the form below!</p>
+
+    <form action="https://formsubmit.co/nehakumaripk529@gmail.com" method="POST" class="contact-form" onsubmit="return showAlert()">
+      <input type="text" name="name" placeholder="Your Name" required />
+      <input type="email" name="email" placeholder="Your Email" required />
+      <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+
+      <input type="hidden" name="_captcha" value="false" />
+      <input type="hidden" name="_next" value="https://example.com/thank-you.html" />
+
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <div class="map">
+    <h2>Find Me Here</h2>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3510.7289378703473!2d77.50824127520284!3d28.47516287575282!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ceff2f09147e9%3A0x3bb648abc7d0a6b3!2sGreater%20Noida%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1687415482166!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+
+  <footer>
+    <p>© 2025 Neha Kumari | All Rights Reserved</p>
+   <div class="social-icons">
+            <a href="mailto:your-email@example.com" title="Email"><i class="fa-solid fa-envelope"></i></a>
+            <a href="https://youtube.com/@gk.quiz.test1" target="_blank" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="https://instagram.com/bca_n_" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.linkedin.com/in/neha8236" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://github.com/ItzNehaKushwaha" target="_blank" title="GitHub"><i class="fa-brands fa-github"></i></a>
+
+          </div>
+  </footer>
+
+ <script type="module" src="contact.js"></script>
+</body>
+</html>

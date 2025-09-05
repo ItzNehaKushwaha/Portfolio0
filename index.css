@@ -1,0 +1,19 @@
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;transition:.3s all ease-in-out}
+.navbar{width:100%;display:flex;justify-content:space-between;align-items:center;padding:15px 30px;position:fixed;top:0;left:0;background:linear-gradient(90deg,#111,#17aecc);color:#fff;z-index:1000;box-shadow:0 5px 15px rgba(0,0,0,.3)}
+.logo{font-size:26px;font-weight:700}
+.navbar ul{list-style:none;display:flex}
+.navbar ul li{margin:0 15px}
+.navbar ul li a{text-decoration:none;color:rgba(255,255,255,.9);font-size:18px;padding:8px 15px;border-radius:5px;transition:.3s}
+.navbar ul li a:hover,.navbar ul li a.active{background:#fff;color:#111;box-shadow:0 0 10px #17aecc}
+.dark-mode-btn{background:transparent;border:2px solid #fff;padding:5px 10px;color:#fff;font-size:18px;cursor:pointer;border-radius:5px}
+#home{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:100%;padding:0 20px}
+#home h1{font-size:50px;font-weight:700;text-shadow:0 0 10px rgba(255,255,255,.5);opacity:0;animation:fadeIn 1.5s forwards;color:#f3f9fa}
+#home h1 span{color:#47fcff}
+#home p{font-size:22px;margin-top:10px;opacity:0;animation:fadeIn 2s forwards;color:#ddd}
+#home p span{color:#47fcff}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+#app{position:absolute;width:100%;height:100%;overflow:hidden;top:0;left:0;cursor:pointer}
+#app canvas{display:block;position:fixed;z-index:-1;top:0}
+footer{position:fixed;bottom:0;width:100%;padding:15px 0;text-align:center;color:#aaa;font-size:14px;z-index:1000}
+.social-icons a{margin:0 10px;color:#fff;font-size:24px;text-decoration:none;transition:.3s}
+.social-icons a:hover{color:#17aecc}

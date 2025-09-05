@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Modern Subscribe, Like & Share Buttons</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap');
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #e9eef462;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+    }
+    .button-group {
+      display: flex;
+      gap: 25px;
+      background: #e0e5ec;
+      padding: 40px 60px;
+      border-radius: 30px;
+      box-shadow: 20px 20px 60px #bec4d2,
+                  -20px -20px 60px #fff;
+    }
+
+    button {
+      background: #e0e5ec;
+      border-radius: 50px;
+      border: none;
+      padding: 14px 36px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 6px 6px 12px #bec4d2,
+                  -6px -6px 12px #fff;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #555;
+      transition: all 0.3s ease;
+      position: relative;
+      user-select: none;
+    }
+    button svg {
+      width: 22px;
+      height: 22px;
+      fill: #555;
+      transition: fill 0.3s ease;
+    }
+
+    /* Subscribe */
+    #subscribeBtn {
+      
+      color: #e63946;
+      box-shadow:
+        6px 6px 12px #e63946,
+        -6px -6px 12px #58c69f;
+      position: relative;
+      
+    }
+      
+    
+    #subscribeBtn.subscribed {
+      color: #a8dadc;
+      background: linear-gradient(145deg, #2a9d8f, #1d7a73);
+      box-shadow:
+        inset 6px 6px 8px #165447,
+        inset -6px -6px 8px #35ba9a,
+        6px 6px 12px #165447,
+        -6px -6px 12px #35ba9a;
+    }
+    #subscribeBtn:hover {
+      filter: brightness(1.1);
+      transform: scale(1.08);
+      box-shadow:
+        inset 8px 8px 10px #b8333a,
+        inset -8px -8px 10px #f46c6e,
+        8px 8px 14px #b8333a,
+        -8px -8px 14px #f46c6e;
+    }
+    #subscribeBtn.subscribed:hover {
+      filter: brightness(1.1);
+      transform: scale(1.08);
+      box-shadow:
+     
+        6px 6px 12px #e63946,
+        -6px -6px 12px #58c69f;
+    }
+
+    /* Like */
+    #likeBtn {
+    
+      color: #e63946;
+      box-shadow:
+        6px 6px 12px #e63946,
+        -6px -6px 12px #58c69f;
+      position: relative;
+    }
+    
+    #likeBtn.liked {
+      color: #f94144;
+      animation: bounce 0.3s;
+      box-shadow:
+        6px 6px 14px #bf1e24,
+        -6px -6px 14px #ff3f45;
+    }
+    #likeBtn:hover:not(.liked) {
+      filter: brightness(1.2);
+      transform: scale(1.07);
+      box-shadow:
+
+        6px 6px 12px #e63946,
+        -6px -6px 12px #58c69f;
+    }
+
+    #likeCount {
+      background: #f94144;
+      color: white;
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-weight: 700;
+      user-select: none;
+    
+      min-width: 32px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+       #liveCount {
+      color: #e63946;
+      box-shadow:
+        6px 6px 12px #e63946,
+        -6px -6px 12px #58c69f;
+      position: relative;
+    }
+    #likeBtn.liked #likeCount {
+      transform: scale(1.3);
+    }
+
+    /* Share */
+    #shareBtn {
+      color: #e63946;
+      box-shadow:
+        6px 6px 12px #e63946,
+        -6px -6px 12px #58c69f;
+      position: relative;
+    }
+    #shareBtn:hover {
+      filter: brightness(1.2);
+      transform: scale(1.1);
+      box-shadow:
+        6px 6px 12px #e63946,
+        -6px -6px 12px #58c69f;
+    }
+    #shareTooltip {
+      position: absolute;
+      bottom: 120%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #43aa8b;
+      color: white;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      white-space: nowrap;
+      user-select: none;
+      box-shadow: 0 4px 8px rgba(67,170,139,0.5);
+      z-index: 10;
+    }
+    #shareBtn.show-tooltip #shareTooltip {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Animations */
+    @keyframes bounce {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.3);
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="button-group" role="group" aria-label="Subscribe, Like and Share Buttons">
+
+  <button id="subscribeBtn" aria-pressed="false" aria-label="Subscribe button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10h-3V7c0-1.654-1.346-3-3-3h-4c-1.654 0-3 1.346-3 3v3H3c-1.103 0-2 .897-2 2v6c0 1.104.897 2 2 2h18c1.104 0 2-.896 2-2v-6c0-1.103-.896-2-2-2zm-7 9v-4h2v4h-2zm0-10h2v3h-2v-3z"/></svg>
+    Subscribe
+  </button>
+
+  <button id="likeBtn" aria-pressed="false" aria-label="Like button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 1.01 4.5 2.09C13.09 4.01 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+    <span id="likeCount" aria-live="polite">0</span>
+  </button>
+
+  <button id="shareBtn" aria-label="Share button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.03-.47-.09-.7l7.02-4.11c.54.5 1.25.81 2.07.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7l-7.02 4.11c-.54-.5-1.25-.81-2.07-.81-1.66 0-3 1.34-3 3s1.34 3 3 3c.82 0 1.53-.31 2.07-.81l7.12 4.16c-.05.21-.07.43-.07.65 0 1.66 1.34 3 3 3s3-1.34 3-3-1.34-3-3-3z"/></svg>
+    Share
+    <div id="shareTooltip" role="tooltip">Copied to clipboard!</div>
+  </button>
+
+</div>
+
+<script>
+  const subscribeBtn = document.getElementById('subscribeBtn');
+  const likeBtn = document.getElementById('likeBtn');
+  const likeCount = document.getElementById('likeCount');
+  const shareBtn = document.getElementById('shareBtn');
+  const shareTooltip = document.getElementById('shareTooltip');
+
+  let subscribed = false;
+  let liked = false;
+  let likes = 0;
+
+  // Subscribe toggle
+  subscribeBtn.addEventListener('click', () => {
+    subscribed = !subscribed;
+    subscribeBtn.classList.toggle('subscribed', subscribed);
+    subscribeBtn.textContent = subscribed ? 'Subscribed' : 'Subscribe';
+    subscribeBtn.appendChild(subscribeBtn.querySelector('svg'));
+    subscribeBtn.setAttribute('aria-pressed', subscribed);
+  });
+
+  // Like toggle with bounce animation
+  likeBtn.addEventListener('click', () => {
+    liked = !liked;
+    likeBtn.classList.toggle('liked', liked);
+    if (liked) {
+      likes++;
+    } else {
+      likes--;
+      if (likes < 0) likes = 0;
+    }
+    likeCount.textContent = likes;
+    likeBtn.setAttribute('aria-pressed', liked);
+  });
+
+  // Share button with clipboard copy and tooltip
+  shareBtn.addEventListener('click', () => {
+    const url = window.location.href;
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(url).then(() => {
+        showTooltip();
+      }).catch(() => {
+        fallbackCopyTextToClipboard(url);
+      });
+    } else {
+      fallbackCopyTextToClipboard(url);
+    }
+  });
+
+  function fallbackCopyTextToClipboard(text) {
+    const textArea = document.createElement('textarea');
+    textArea.value = text;
+    textArea.style.position = 'fixed'; // avoid scrolling to bottom
+    document.body.appendChild(textArea);
+    textArea.focus();
+    textArea.select();
+
+    try {
+      const successful = document.execCommand('copy');
+      if (successful) {
+        showTooltip();
+      }
+    } catch (err) {
+      alert('Failed to copy URL');
+    }
+    document.body.removeChild(textArea);
+  }
+
+  function showTooltip() {
+    shareBtn.classList.add('show-tooltip');
+    setTimeout(() => {
+      shareBtn.classList.remove('show-tooltip');
+    }, 2000);
+  }
+</script>
+
+</body>
+</html>

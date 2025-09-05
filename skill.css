@@ -1,0 +1,269 @@
+ :root {
+      --glow-dark: rgba(23, 174, 204, 0.3);
+      --glow-light: rgba(9, 106, 101, 0.656);
+    }
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      background: #0d0d0d; /* Dark background */
+      color: #e0e0e0; /* Light text */
+      overflow-x: hidden;
+      transition: background 0.3s ease, color 0.3s ease;
+      position: relative;
+      min-height: 100vh;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), var(--glow-dark), transparent 40%);
+      z-index: -1;
+      pointer-events: none;
+      transition: background 0.3s ease;
+    }
+    body.light-mode {
+      background: #ffffff;
+      color: #121212;
+    }
+    body.light-mode::before {
+      background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), var(--glow-light), transparent 40%);
+    }
+
+    /* Navbar */
+    .navbar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      position: fixed;
+      top: 0; left: 0;
+      background: linear-gradient(90deg, #0a0a0a, #128ea9);
+      color: #e0e0e0;
+      z-index: 1000;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    body.light-mode .navbar {
+      background: linear-gradient(90deg, #f0f0f0, #17aecc);
+      color: #121212;
+    }
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+    }
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+    }
+    .navbar ul li {
+      margin: 0 15px;
+    }
+    .navbar ul li a {
+      text-decoration: none;
+      color: rgba(224,224,224,0.9);
+      font-size: 18px;
+      padding: 8px 15px;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+    body.light-mode .navbar ul li a {
+      color: #121212;
+    }
+    .navbar ul li a:hover,
+    .navbar ul li a.active {
+      background: #fff;
+      color: #111;
+      box-shadow: 0 0 10px #17aecc;
+    }
+    body.light-mode .navbar ul li a:hover,
+    body.light-mode .navbar ul li a.active {
+      background: #121212;
+      color: white;
+    }
+
+    /* Toggle mode button */
+    #toggleMode {
+      background: #17aecc;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(23, 174, 204, 0.6);
+      transition: background 0.3s ease;
+    }
+
+    /* Section */
+    .services {
+      padding: 120px 20px 60px; /* 120px top for navbar space */
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .typing-text {
+      font-size: 36px;
+      font-weight: bold;
+      display: inline-block;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 3px solid #17aecc;
+      width: 0;
+      animation: typing 3s steps(8) forwards, blink 0.7s infinite;
+      margin-bottom: 10px;
+      color: #17aecc;
+      transition: color 0.3s ease;
+    }
+    body.light-mode .typing-text {
+      color: #098a82;
+      border-color: #098a82;
+    }
+    @keyframes typing {
+      to { width: 120px; }
+    }
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+
+    .service-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 30px;
+    }
+    .service-box {
+      width: 260px;
+      background: #141414;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(23, 174, 204, 0.4);
+      text-align: center;
+      transition: transform 0.3s, background 0.3s, color 0.3s;
+      opacity: 0;
+      transform: translateY(50px);
+      animation: fadeSlide 1s forwards;
+      color: #ccc;
+      cursor: default;
+    }
+    .service-box:nth-child(1) { animation-delay: 0.2s; }
+    .service-box:nth-child(2) { animation-delay: 0.4s; }
+    .service-box:nth-child(3) { animation-delay: 0.6s; }
+    .service-box:nth-child(4) { animation-delay: 0.8s; }
+
+    @keyframes fadeSlide {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .service-box i {
+      font-size: 40px;
+      color: #17aecc;
+      margin-bottom: 10px;
+      transition: color 0.3s;
+    }
+    .service-box h3 {
+      color: #17aecc;
+      margin-bottom: 10px;
+      transition: color 0.3s;
+    }
+    .service-box p {
+      color: #ccc;
+      font-size: 15px;
+      transition: color 0.3s;
+    }
+    .service-box:hover {
+      transform: scale(1.05);
+      background: #17aecc;
+      color: white;
+    }
+    .service-box:hover h3,
+    .service-box:hover p,
+    .service-box:hover i {
+      color: white;
+    }
+       #toggleMode {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+      padding: 6px 12px;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(23, 174, 204, 0.6);
+      transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    body.light-mode .service-box {
+      background: transparent;
+      color: #121212;
+     box-shadow: 0 0 10px rgba(23, 174, 204, 0.6);
+    }
+    body.light-mode .service-box p,
+    body.light-mode .service-box h3,
+    body.light-mode .service-box i {
+      color: #121212;
+    }
+    body.light-mode .service-box:hover {
+      background: #17aecc;
+      color: white;
+    }
+    .demo-btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 16px;
+  background-color:  #17aecc;
+  color: #fff;
+  font-weight: 500;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.demo-btn:hover {
+  background-color: black;
+  color: white;
+}
+
+
+    /* Footer */
+        footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            padding: 15px 0;
+          
+            text-align: center;
+            color: #aaa;
+            font-size: 14px;
+            z-index: 1000;
+        }
+
+        .social-icons a {
+            margin: 0 10px;
+            color: white;
+            font-size: 24px;
+            transition: color 0.3s;
+            text-decoration: none;
+        }
+
+        .social-icons a:hover {
+            color: #17aecc;
+        }
+    body.light-mode footer {
+      background: black;
+      color:white;
+    }
+    body.light-mode footer p {
+      color:white;
+    }
+ 

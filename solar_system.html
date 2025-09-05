@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Realistic Solar System Animation</title>
+  <style>
+    body {
+      margin: 0;
+      background: radial-gradient(circle at center, #000010, #000);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      color: #fff;
+    }
+
+    .solar-system {
+      position: relative;
+      width: 600px;
+      height: 600px;
+    }
+
+    .sun {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100px;
+      height: 100px;
+      background: radial-gradient(circle, #ffec82, #ffb100);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 60px 30px #ffc800aa;
+      z-index: 10;
+    }
+
+    .orbit {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      border: 1px dashed rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .orbit-wrapper {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform-origin: center center;
+    }
+
+    .planet {
+      position: absolute;
+      top: 50%;
+      left: 100%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      box-shadow: 0 0 10px;
+    }
+
+    .planet-name {
+      position: absolute;
+      top: 50%;
+      left: 120%;
+      transform: translateY(-50%);
+      font-size: 12px;
+      font-weight: bold;
+      color: #ddd;
+      white-space: nowrap;
+    }
+
+    @keyframes orbit {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Orbit sizes */
+    .orbit1 { width: 120px; height: 120px; }
+    .orbit2 { width: 160px; height: 160px; }
+    .orbit3 { width: 200px; height: 200px; }
+    .orbit4 { width: 240px; height: 240px; }
+    .orbit5 { width: 280px; height: 280px; }
+    .orbit6 { width: 320px; height: 320px; }
+    .orbit7 { width: 360px; height: 360px; }
+    .orbit8 { width: 400px; height: 400px; }
+
+    .orbit1-wrapper { width: 120px; height: 120px; margin-left: -60px; margin-top: -60px; animation: orbit 4s linear infinite; }
+    .orbit2-wrapper { width: 160px; height: 160px; margin-left: -80px; margin-top: -80px; animation: orbit 6s linear infinite; }
+    .orbit3-wrapper { width: 200px; height: 200px; margin-left: -100px; margin-top: -100px; animation: orbit 9s linear infinite; }
+    .orbit4-wrapper { width: 240px; height: 240px; margin-left: -120px; margin-top: -120px; animation: orbit 12s linear infinite; }
+    .orbit5-wrapper { width: 280px; height: 280px; margin-left: -140px; margin-top: -140px; animation: orbit 15s linear infinite; }
+    .orbit6-wrapper { width: 320px; height: 320px; margin-left: -160px; margin-top: -160px; animation: orbit 19s linear infinite; }
+    .orbit7-wrapper { width: 360px; height: 360px; margin-left: -180px; margin-top: -180px; animation: orbit 23s linear infinite; }
+    .orbit8-wrapper { width: 400px; height: 400px; margin-left: -200px; margin-top: -200px; animation: orbit 30s linear infinite; }
+
+    /* Planet colors and sizes (realistic) */
+    .planet1 { width: 6px; height: 6px; background: #b1b1b1; box-shadow: 0 0 4px #aaa; } /* Mercury */
+    .planet2 { width: 10px; height: 10px; background: #d4af37; box-shadow: 0 0 6px #ffd700; } /* Venus */
+    .planet3 { width: 12px; height: 12px; background: #1f77d0; box-shadow: 0 0 6px #4a9dfc; } /* Earth */
+    .planet4 { width: 8px; height: 8px; background: #c1440e; box-shadow: 0 0 5px #ff6a00; } /* Mars */
+    .planet5 { width: 18px; height: 18px; background: #d2b48c; box-shadow: 0 0 8px #f0c58d; } /* Jupiter */
+    .planet6 { width: 16px; height: 16px; background: #deb887; box-shadow: 0 0 8px #ffe4b5; } /* Saturn */
+    .planet7 { width: 14px; height: 14px; background: #40e0d0; box-shadow: 0 0 8px #7fffd4; } /* Uranus */
+    .planet8 { width: 14px; height: 14px; background: #4169e1; box-shadow: 0 0 8px #6495ed; } /* Neptune */
+  </style>
+</head>
+<body>
+  <div class="solar-system">
+    <div class="sun"></div>
+
+    <div class="orbit orbit1"></div>
+    <div class="orbit orbit2"></div>
+    <div class="orbit orbit3"></div>
+    <div class="orbit orbit4"></div>
+    <div class="orbit orbit5"></div>
+    <div class="orbit orbit6"></div>
+    <div class="orbit orbit7"></div>
+    <div class="orbit orbit8"></div>
+
+    <div class="orbit-wrapper orbit1-wrapper">
+      <div class="planet planet1"></div><div class="planet-name">Mercury</div>
+    </div>
+    <div class="orbit-wrapper orbit2-wrapper">
+      <div class="planet planet2"></div><div class="planet-name">Venus</div>
+    </div>
+    <div class="orbit-wrapper orbit3-wrapper">
+      <div class="planet planet3"></div><div class="planet-name">Earth</div>
+    </div>
+    <div class="orbit-wrapper orbit4-wrapper">
+      <div class="planet planet4"></div><div class="planet-name">Mars</div>
+    </div>
+    <div class="orbit-wrapper orbit5-wrapper">
+      <div class="planet planet5"></div><div class="planet-name">Jupiter</div>
+    </div>
+    <div class="orbit-wrapper orbit6-wrapper">
+      <div class="planet planet6"></div><div class="planet-name">Saturn</div>
+    </div>
+    <div class="orbit-wrapper orbit7-wrapper">
+      <div class="planet planet7"></div><div class="planet-name">Uranus</div>
+    </div>
+    <div class="orbit-wrapper orbit8-wrapper">
+      <div class="planet planet8"></div><div class="planet-name">Neptune</div>
+    </div>
+  </div>
+</body>
+</html>
